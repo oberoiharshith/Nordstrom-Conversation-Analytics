@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+*.pyc
+warehouse/out/
+reports/metrics_snapshot.json

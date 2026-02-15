@@ -1,0 +1,45 @@
+# Looker-aligned semantic layer (POC)
+
+explores:
+  conversations:
+    base_table: fct_conversations_enriched
+    joins:
+      - name: dim_customer
+        sql_on: "fct_conversations_enriched.customer_id = dim_customer.customer_id"
+      - name: fct_orders
+        sql_on: "fct_conversations_enriched.order_id = fct_orders.order_id"
+
+dimensions:
+  - name: contact_reason
+    sql: "contact_reason"
+  - name: sentiment
+    sql: "sentiment"
+  - name: resolution_status
+    sql: "resolution_status"
+  - name: channel
+    sql: "channel"
+  - name: created_date
+    sql: "DATE(created_at)"
+
+metrics:
+  total_contacts:
+    type: count
+    sql: "conversation_id"
+
+  repeat_contact_rate:
+    type: ratio
+    numerator_sql: "SUM(CASE WHEN repeat_contact_flag = 1 THEN 1 ELSE 0 END)"
+    denominator_sql: "COUNT(conversation_id)"
+
+  resolution_rate:
+    type: ratio
+    numerator_sql: "SUM(CASE WHEN resolved_flag = 1 THEN 1 ELSE 0 END)"
+    denominator_sql: "COUNT(conversation_id)"
+
+  avg_handle_time_min:
+    type: average
+    sql: "handle_time_min"
+
+  revenue_at_risk:
+    type: sum
+    sql: "CASE WHEN churn_risk_flag = 1 THEN COALESCE(order_revenue, 0) ELSE 0 END"

@@ -1,0 +1,8 @@
+Architecture (logical)
+
+raw CSVs (conversations, customers, orders)
+  -> staging models (SQL files for review)
+  -> transcript enrichment (rule-based baseline, LLM-ready)
+  -> marts (star schema + daily KPI table)
+  -> semantic layer (metrics.yml, Looker-aligned)
+  -> BI artifacts (dashboard mockups) + executive brief
